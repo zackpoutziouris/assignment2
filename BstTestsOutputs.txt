@@ -1,0 +1,9 @@
+EACH TIME I COMMIT TO GIT, THE TEST FILE OUTPUTS ARE SEPARATED BY A DOTTED LINE
+
+### Error in:   0:0
+Bst.hs:7:1-83: Non-exhaustive patterns in function bstLookup
+
+Cases: 1  Tried: 1  Errors: 1  Failures: 0
+
+-----------------------------------------------------------------------------------------------
+

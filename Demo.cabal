@@ -1,0 +1,11 @@
+
+cabal-version:       >=1.10
+name:                BstTDD
+version:             0.1.0.0
+build-type:          Simple
+
+executable BST-tests
+  main-is:           BstTests.hs
+  build-depends:     base, HUnit, QuickCheck
+  default-language:  Haskell2010
+
