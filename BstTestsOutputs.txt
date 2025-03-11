@@ -12,3 +12,8 @@ Cases: 1  Tried: 1  Errors: 1  Failures: 0
 Cases: 1  Tried: 1  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
+
+### Error in:   0:1
+Bst.hs:7:1-40: Non-exhaustive patterns in function bstLookup
+
+Cases: 2  Tried: 2  Errors: 1  Failures: 0
