@@ -1,6 +1,6 @@
 EACH TIME I COMMIT TO GIT, THE TEST FILE OUTPUTS ARE SEPARATED BY A DOTTED LINE
 
-
+-----------------------------------------------------------------------------------------------
 
 ### Error in:   0:0
 Bst.hs:7:1-83: Non-exhaustive patterns in function bstLookup
@@ -25,6 +25,15 @@ Cases: 2  Tried: 2  Errors: 0  Failures: 0
 -----------------------------------------------------------------------------------------------
 
 Cases: 2  Tried: 2  Errors: 0  Failures: 0
+
+-----------------------------------------------------------------------------------------------
+
+### Failure in: 0:2
+BstTests.hs:36
+Lookup multiple keys in multipleInsertLookupBST
+expected: ["Mary","Tom","Ben","Hal","Stan","Eve","Jon"]
+ but got: ["Mary","Not found","Not found","Not found","Not found","Not found","Not found"]
+Cases: 3  Tried: 3  Errors: 0  Failures: 1
 
 -----------------------------------------------------------------------------------------------
 
