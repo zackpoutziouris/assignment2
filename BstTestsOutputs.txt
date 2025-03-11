@@ -37,3 +37,9 @@ Cases: 3  Tried: 3  Errors: 0  Failures: 1
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 0:2
+BstTests.hs:36
+Lookup multiple keys in multipleInsertLookupBST
+expected: ["Mary","Tom","Ben","Hal","Stan","Eve","Jon"]
+ but got: ["Not found","Not found","Not found","Hal","Not found","Not found","Not found"]
+Cases: 3  Tried: 3  Errors: 0  Failures: 1

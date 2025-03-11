@@ -22,7 +22,7 @@ singleInsertLookupBST = InternalNode 1 "Mary" Leaf Leaf
 
 -- For bstLookupTests test case 3
 multipleInsertLookupBST :: BST
-multipleInsertLookupBST = InternalNode 1 "Mary" (InternalNode 2 "Tom" (InternalNode 4 "Hal" (Leaf) (Leaf)) (InternalNode 5 "Stan" (Leaf) (Leaf))) (InternalNode 3 "Ben" (InternalNode 6 "Eve" (Leaf) (Leaf)) (InternalNode 7 "Jon" (Leaf) (Leaf)))
+multipleInsertLookupBST = InternalNode 4 "Hal" (InternalNode 2 "Tom" (InternalNode 1 "Mary" (Leaf) (Leaf)) (InternalNode 3 "Ben" (Leaf) (Leaf))) (InternalNode 6 "Eve" (InternalNode 5 "Stan" (Leaf) (Leaf)) (InternalNode 7 "Jon" (Leaf) (Leaf)))
 
 -- Test list for testing bstLookup function
 bstLookupTests :: Test
