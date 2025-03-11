@@ -8,4 +8,6 @@ bstLookup soughtKey (Leaf) = "Not Found"
 bstLookup soughtKey (InternalNode currentKey currentItem leftTree rightTree) = 
     if soughtKey == currentKey 
         then currentItem
-        else "Not found"
+    else if soughtKey < currentKey
+        then bstLookup soughtKey leftTree
+    else bstLookup soughtKey rightTree
