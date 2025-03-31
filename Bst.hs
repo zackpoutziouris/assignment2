@@ -13,4 +13,4 @@ bstLookup soughtKey (InternalNode currentKey currentItem leftTree rightTree) =
     else bstLookup soughtKey rightTree
 
 bstDisplayEntries :: BST -> String
-bstDisplayEntries (Leaf) = "stub definition"
+bstDisplayEntries (Leaf) = "Empty search tree"
