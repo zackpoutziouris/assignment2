@@ -9,7 +9,8 @@ main = do
 
 allTests :: Test
 allTests = TestList [
-    bstLookupTests
+    bstLookupTests,
+    bstDisplayEntriesTests
   ]
 
 -- For bstLookupTests test case 1
@@ -45,5 +46,13 @@ bstLookupTests = TestList [
     TestCase (assertEqual "Lookup multiple keys in multipleInsertLookupBST" 
         ["Mary", "Tom", "Ben", "Hal", "Stan", "Eve", "Jon"]
         (map (`bstLookup` multipleInsertLookupBST) [1, 2, 3, 4, 5, 6, 7]))
+    ]
+
+-- Test list for testing bstDisplayEntries function
+bstDisplayEntriesTests :: Test
+bstDisplayEntriesTests = TestList [
+    TestCase (assertEqual "Display entries in an empty BST" 
+        "Empty search tree" 
+        (bstDisplayEntries emptyBST))
     ]
     
