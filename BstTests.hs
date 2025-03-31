@@ -18,12 +18,12 @@ emptyBST :: BST Int String
 emptyBST = Leaf
 
 -- For bstLookupTests test case 2
-singleInsertLookupBST :: BST Int String
-singleInsertLookupBST = InternalNode 1 "Mary" Leaf Leaf
+singleInsertBST :: BST Int String
+singleInsertBST = InternalNode 1 "Mary" Leaf Leaf
 
 -- For bstLookupTests test case 3
-multipleInsertLookupBST :: BST Int String
-multipleInsertLookupBST =
+multipleInsertBST :: BST Int String
+multipleInsertBST =
     InternalNode 4 "Hal"
         (InternalNode 2 "Tom"
             (InternalNode 1 "Mary" Leaf Leaf)
@@ -42,10 +42,10 @@ bstLookupTests = TestList [
         (bstLookup 42 emptyBST)),
     TestCase (assertEqual "Lookup in BST with a single item inserted" 
         (Just "Mary") 
-        (bstLookup 1 singleInsertLookupBST)),
-    TestCase (assertEqual "Lookup multiple keys in multipleInsertLookupBST" 
+        (bstLookup 1 singleInsertBST)),
+    TestCase (assertEqual "Lookup in BST with multiple items inserted" 
         [Just "Mary", Just "Tom", Just "Ben", Just "Hal", Just "Stan", Just "Eve", Just "Jon"]
-        (map (`bstLookup` multipleInsertLookupBST) [1, 2, 3, 4, 5, 6, 7]))
+        (map (`bstLookup` multipleInsertBST) [1, 2, 3, 4, 5, 6, 7]))
     ]
 
 -- Test list for testing bstDisplayEntries function
@@ -56,6 +56,6 @@ bstDisplayEntriesTests = TestList [
         (bstDisplayEntries emptyBST)),
     TestCase (assertEqual "Display entries in a BST with a single item inserted" 
         "Key: 1 Item: Mary" 
-        (bstDisplayEntries singleInsertLookupBST))
+        (bstDisplayEntries singleInsertBST))
     ]
  
