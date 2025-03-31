@@ -1,16 +1,16 @@
 module Bst where
 
-data BST = Leaf -- End of the tree
-         | InternalNode Int String BST BST -- Integer key and string item. 2 pointers to the left and right BST sub trees
+data BST a b = Leaf -- End of the tree
+             | InternalNode a b (BST a b) (BST a b) -- Any key (a) and any item (b). 2 pointers to the left and right BST sub trees
          
-bstLookup :: Int -> BST -> String
-bstLookup soughtKey (Leaf) = "Not Found"
+bstLookup :: (Ord a) => a -> (BST a b) -> Maybe b
+bstLookup soughtKey (Leaf) = Nothing
 bstLookup soughtKey (InternalNode currentKey currentItem leftTree rightTree) = 
     if soughtKey == currentKey 
-        then currentItem
+        then Just currentItem
     else if soughtKey < currentKey
         then bstLookup soughtKey leftTree
     else bstLookup soughtKey rightTree
 
-bstDisplayEntries :: BST -> String
+bstDisplayEntries :: (BST a b) -> String
 bstDisplayEntries (Leaf) = "Empty search tree"

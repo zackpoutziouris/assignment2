@@ -14,15 +14,15 @@ allTests = TestList [
   ]
 
 -- For bstLookupTests test case 1
-emptyBST :: BST
+emptyBST :: BST Int String
 emptyBST = Leaf
 
 -- For bstLookupTests test case 2
-singleInsertLookupBST :: BST
+singleInsertLookupBST :: BST Int String
 singleInsertLookupBST = InternalNode 1 "Mary" Leaf Leaf
 
 -- For bstLookupTests test case 3
-multipleInsertLookupBST :: BST
+multipleInsertLookupBST :: BST Int String
 multipleInsertLookupBST =
     InternalNode 4 "Hal"
         (InternalNode 2 "Tom"
@@ -38,13 +38,13 @@ multipleInsertLookupBST =
 bstLookupTests :: Test
 bstLookupTests = TestList [
     TestCase (assertEqual "Lookup in empty BST" 
-        "Not Found" 
+        Nothing
         (bstLookup 42 emptyBST)),
     TestCase (assertEqual "Lookup in BST with a single item inserted" 
-        "Mary" 
+        (Just "Mary") 
         (bstLookup 1 singleInsertLookupBST)),
     TestCase (assertEqual "Lookup multiple keys in multipleInsertLookupBST" 
-        ["Mary", "Tom", "Ben", "Hal", "Stan", "Eve", "Jon"]
+        [Just "Mary", Just "Tom", Just "Ben", Just "Hal", Just "Stan", Just "Eve", Just "Jon"]
         (map (`bstLookup` multipleInsertLookupBST) [1, 2, 3, 4, 5, 6, 7]))
     ]
 
@@ -55,4 +55,4 @@ bstDisplayEntriesTests = TestList [
         "Empty search tree" 
         (bstDisplayEntries emptyBST))
     ]
-    
+ 
