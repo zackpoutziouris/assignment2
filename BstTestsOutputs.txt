@@ -71,4 +71,13 @@ Cases: 4  Tried: 4  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 1:1
+BstTests.hs:57
+Display entries in a BST with a single item inserted
+expected: "Key: 1 Item: Mary"
+ but got: "stub"
+Cases: 5  Tried: 5  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 
