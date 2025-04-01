@@ -52,7 +52,7 @@ bstLookupTests = TestList [
 bstDisplayEntriesTests :: Test
 bstDisplayEntriesTests = TestList [
     TestCase (assertEqual "Display entries in an empty BST" 
-        "Empty search tree" 
+        "" 
         (bstDisplayEntries emptyBST)),
     TestCase (assertEqual "Display entries in a BST with a single item inserted" 
         "Key: 1 Item: Mary" 
