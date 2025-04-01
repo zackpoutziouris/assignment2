@@ -58,7 +58,7 @@ bstDisplayEntriesTests = TestList [
         "Key: 1 Item: Mary" 
         (bstDisplayEntries singleInsertBST)),
     TestCase (assertEqual "Display entries in a BST with multiple items inserted" 
-        "Key: 4 Item: Hal, Key: 2 Item: Tom, Key: 6 Item: Eve, Key: 1 Item: Mary, Key: 3 Item: Ben, Key: 5 Item: Stan, Key: 7 Item: Jon" 
+        "Key: 4 Item: Hal, Key: 2 Item: Tom, Key: 1 Item: Mary, Key: 3 Item: Ben, Key: 6 Item: Eve, Key: 5 Item: Stan, Key: 7 Item: Jon" 
         (bstDisplayEntries multipleInsertBST))
     ]
  
