@@ -13,7 +13,12 @@ bstLookup soughtKey (InternalNode currentKey currentItem leftTree rightTree) =
     else bstLookup soughtKey rightTree
 
 bstDisplayEntries :: (BST Int String) -> String
-bstDisplayEntries (Leaf) = "Empty search tree"
-bstDisplayEntries (InternalNode currentKey currentItem leftTree rightTree) = "Key: " ++ show currentKey ++ " Item: " ++ currentItem
+bstDisplayEntries Leaf = ""
+bstDisplayEntries (InternalNode currentKey currentItem leftTree rightTree) = 
+    "Key: " ++ show currentKey ++ " Item: " ++ currentItem ++ " " ++  
+    bstDisplayEntries leftTree ++                    
+    bstDisplayEntries rightTree              
+
+
     
 
