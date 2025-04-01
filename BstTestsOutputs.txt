@@ -88,4 +88,13 @@ Cases: 5  Tried: 5  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 1:2
+BstTests.hs:60
+Display entries in a BST with multiple items inserted
+expected: "Key: 4 Item: Hal, Key: 2 Item: Tom, Key: 6 Item: Eve, Key: 1 Item: Mary, Key: 3 Item: Ben, Key: 5 Item: Stan, Key: 7 Item: Jon"
+ but got: "Key: 4 Item: Hal"
+Cases: 6  Tried: 6  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 
