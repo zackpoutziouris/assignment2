@@ -67,5 +67,5 @@ bstRemoveEntryTests = TestList [
         (bstRemoveEntry 43 emptyBST)),
     TestCase (assertEqual "Remove childless root node"
         Leaf
-        (bstRemoveEntry 7 (InternalNode 7 "John" Leaf Leaf)))
+        (bstRemoveEntry 1 (singleInsertBST)))
   ]
