@@ -3,6 +3,8 @@ module Bst where
 data BST a b = Leaf -- End of the tree
              | InternalNode a b (BST a b) (BST a b) -- Any key (a) and any item (b). 2 pointers to the left and right BST sub trees
 
+-- Eq and Show instance for comparing 2 BST objects and using show on a BST object for
+-- remove entry test case to compile.
 instance (Eq a, Eq b) => Eq (BST a b) where
     Leaf == Leaf = True
     (InternalNode key1 item1 leftTree1 rightTree1) == (InternalNode key2 item2 leftTree2 rightTree2) =

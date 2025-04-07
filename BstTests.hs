@@ -14,15 +14,13 @@ allTests = TestList [
     bstRemoveEntryTests
   ]
 
--- For bstLookupTests test case 1
+-- BST objects defined to be used in the test cases:
 emptyBST :: BST Int String
 emptyBST = Leaf
 
--- For bstLookupTests test case 2
 singleInsertBST :: BST Int String
 singleInsertBST = InternalNode 1 "Mary" Leaf Leaf
 
--- For bstLookupTests test case 3
 multipleInsertBST :: BST Int String
 multipleInsertBST =
     InternalNode 4 "Hal"
@@ -35,7 +33,7 @@ multipleInsertBST =
             (InternalNode 7 "Jon" Leaf Leaf)
         )
 
--- Test list for testing bstLookup function
+-- My test lists for each function:
 bstLookupTests :: Test
 bstLookupTests = TestList [
     TestCase (assertEqual "Lookup in empty BST" 
@@ -49,7 +47,6 @@ bstLookupTests = TestList [
         (map (`bstLookup` multipleInsertBST) [1, 2, 3, 4, 5, 6, 7]))
     ]
 
--- Test list for testing bstDisplayEntries function
 bstDisplayEntriesTests :: Test
 bstDisplayEntriesTests = TestList [
     TestCase (assertEqual "Display entries in an empty BST" 
@@ -63,7 +60,6 @@ bstDisplayEntriesTests = TestList [
         (bstDisplayEntriesInOrderTraversal show id multipleInsertBST))
     ]
  
- -- Test list for testing bstRemoveEntry function
 bstRemoveEntryTests :: Test
 bstRemoveEntryTests = TestList [
     TestCase (assertEqual "Remove from empty BST does nothing"
