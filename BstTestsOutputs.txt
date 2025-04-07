@@ -146,4 +146,13 @@ Cases: 6  Tried: 6  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 2:0
+BstTests.hs:69
+Remove from empty BST does nothing
+expected: Leaf
+ but got: InternalNode 1 "stub" (Leaf) (Leaf)
+Cases: 7  Tried: 7  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 

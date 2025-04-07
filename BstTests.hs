@@ -10,7 +10,8 @@ main = do
 allTests :: Test
 allTests = TestList [
     bstLookupTests,
-    bstDisplayEntriesTests
+    bstDisplayEntriesTests,
+    bstRemoveEntryTests
   ]
 
 -- For bstLookupTests test case 1
@@ -62,3 +63,10 @@ bstDisplayEntriesTests = TestList [
         (bstDisplayEntriesInOrderTraversal show id multipleInsertBST))
     ]
  
+ -- Test list for testing bstRemoveEntry function
+bstRemoveEntryTests :: Test
+bstRemoveEntryTests = TestList [
+    TestCase (assertEqual "Remove from empty BST does nothing"
+        Leaf
+        (bstRemoveEntry 43 emptyBST))
+  ]
