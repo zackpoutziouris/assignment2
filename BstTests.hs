@@ -53,12 +53,12 @@ bstDisplayEntriesTests :: Test
 bstDisplayEntriesTests = TestList [
     TestCase (assertEqual "Display entries in an empty BST" 
         "" 
-        (bstDisplayEntriesPreOrderTraversal show show emptyBST)),
+        (bstDisplayEntriesInOrderTraversal show show emptyBST)),
     TestCase (assertEqual "Display entries in a BST with a single item inserted" 
-        "Key: 1 Item: Mary " 
-        (bstDisplayEntriesPreOrderTraversal show id singleInsertBST)),
+        "Key: 1 Item: Mary\n" 
+        (bstDisplayEntriesInOrderTraversal show id singleInsertBST)),
     TestCase (assertEqual "Display entries in a BST with multiple items inserted" 
-        "Key: 4 Item: Hal Key: 2 Item: Tom Key: 1 Item: Mary Key: 3 Item: Ben Key: 6 Item: Eve Key: 5 Item: Stan Key: 7 Item: Jon " 
-        (bstDisplayEntriesPreOrderTraversal show id multipleInsertBST))
+        "Key: 1 Item: Mary\nKey: 2 Item: Tom\nKey: 3 Item: Ben\nKey: 4 Item: Hal\nKey: 5 Item: Stan\nKey: 6 Item: Eve\nKey: 7 Item: Jon\n" 
+        (bstDisplayEntriesInOrderTraversal show id multipleInsertBST))
     ]
  

@@ -128,4 +128,14 @@ Cases: 6  Tried: 6  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Error in:   1:1
+Bst.hs:16:1-47: Non-exhaustive patterns in function bstDisplayEntriesInOrderTraversal
+
+### Error in:   1:2
+Bst.hs:16:1-47: Non-exhaustive patterns in function bstDisplayEntriesInOrderTraversal
+
+Cases: 6  Tried: 6  Errors: 2  Failures: 0
+
+-----------------------------------------------------------------------------------------------
+
 
