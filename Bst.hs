@@ -46,6 +46,6 @@ bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem (In
 
 bstRemoveEntry :: Int -> BST Int String -> BST Int String
 bstRemoveEntry _ Leaf = Leaf
-bstRemoveEntry _ tree = tree
+bstRemoveEntry keyToRemove (InternalNode key item Leaf Leaf) = Leaf
 
 
