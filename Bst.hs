@@ -14,10 +14,10 @@ bstLookup soughtKey (InternalNode currentKey currentItem leftTree rightTree) =
 
 bstDisplayEntriesInOrderTraversal :: (a -> String) -> (b -> String) -> (BST a b) -> String
 bstDisplayEntriesInOrderTraversal _ _ Leaf = ""
-bstDisplayEntriesPreOrderTraversal functionToConvertKey functionToConvertItem (InternalNode currentKey currentItem leftTree rightTree) = 
-    "Key: " ++ functionToConvertKey currentKey ++ " Item: " ++ functionToConvertItem currentItem ++ " " ++
-    bstDisplayEntriesPreOrderTraversal functionToConvertKey functionToConvertItem leftTree ++
-    bstDisplayEntriesPreOrderTraversal functionToConvertKey functionToConvertItem rightTree              
+bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem (InternalNode currentKey currentItem leftTree rightTree) = 
+    bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem leftTree ++
+    "Key: " ++ functionToConvertKey currentKey ++ " Item: " ++ functionToConvertItem currentItem ++ "\n" ++
+    bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem rightTree              
 
 
     
