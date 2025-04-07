@@ -180,4 +180,13 @@ Cases: 8  Tried: 8  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 2:2
+BstTests.hs:80
+Check that key 31 is present
+expected: Just "Anne"
+ but got: Nothing
+Cases: 9  Tried: 9  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 
