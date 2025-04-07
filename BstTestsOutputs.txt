@@ -159,4 +159,13 @@ Cases: 7  Tried: 7  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 2:1
+BstTests.hs:68
+Remove childless root node
+expected: Leaf
+ but got: InternalNode 7 "John" (Leaf) (Leaf)
+Cases: 8  Tried: 8  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 

@@ -64,5 +64,8 @@ bstRemoveEntryTests :: Test
 bstRemoveEntryTests = TestList [
     TestCase (assertEqual "Remove from empty BST does nothing"
         Leaf
-        (bstRemoveEntry 43 emptyBST))
+        (bstRemoveEntry 43 emptyBST)),
+    TestCase (assertEqual "Remove childless root node"
+        Leaf
+        (bstRemoveEntry 7 (InternalNode 7 "John" Leaf Leaf)))
   ]
