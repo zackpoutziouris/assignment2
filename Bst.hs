@@ -44,8 +44,13 @@ bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem (In
         show entry ++ "\n" ++
         bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem rightTree
 
-bstRemoveEntry :: (Eq a) => a -> BST a b -> BST a b
+bstRemoveEntry :: (Ord a, Eq a, Eq b) => a -> BST a b -> BST a b
 bstRemoveEntry _ Leaf = Leaf
-bstRemoveEntry keyToRemove (InternalNode currentKey currentItem leftTree rightTree) = Leaf
+bstRemoveEntry keyToRemove (InternalNode currentKey currentItem leftTree rightTree)
+    -- Remove if key matches and both children are Leaf (i.e. node is a leaf)
+    | keyToRemove == currentKey && leftTree == Leaf && rightTree == Leaf = Leaf
+    | keyToRemove < currentKey = InternalNode currentKey currentItem (bstRemoveEntry keyToRemove leftTree) rightTree
+    | otherwise = InternalNode currentKey currentItem leftTree rightTree -- do nothing if not a leaf (for now)
+
 
 
