@@ -3,7 +3,7 @@ module Bst where
 data BST a b = Leaf -- End of the tree
              | InternalNode a b (BST a b) (BST a b) -- Any key (a) and any item (b). 2 pointers to the left and right BST sub trees
 
--- Eq and Show instance for comparing 2 BST objects and using show on a BST object for
+-- Eq and Show instances for comparing 2 BST objects and using show on a BST object for
 -- remove entry test case to compile.
 instance (Eq a, Eq b) => Eq (BST a b) where
     Leaf == Leaf = True
@@ -47,10 +47,9 @@ bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem (In
 bstRemoveEntry :: (Ord a, Eq a, Eq b) => a -> BST a b -> BST a b
 bstRemoveEntry _ Leaf = Leaf
 bstRemoveEntry keyToRemove (InternalNode currentKey currentItem leftTree rightTree)
-    -- Remove if key matches and both children are Leaf (i.e. node is a leaf)
-    | keyToRemove == currentKey && leftTree == Leaf && rightTree == Leaf = Leaf
-    | keyToRemove < currentKey = InternalNode currentKey currentItem (bstRemoveEntry keyToRemove leftTree) rightTree
-    | otherwise = InternalNode currentKey currentItem leftTree rightTree -- do nothing if not a leaf (for now)
+    | keyToRemove == currentKey && leftTree == Leaf && rightTree == Leaf = Leaf -- Return a Leaf if key matches and both children are Leaf
+    | keyToRemove < currentKey = InternalNode currentKey currentItem (bstRemoveEntry keyToRemove leftTree) rightTree -- Recursively call the function on the left sub tree if the key to remove is less than the current key
+    | otherwise = InternalNode currentKey currentItem leftTree rightTree -- stub for now
 
 
 
