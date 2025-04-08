@@ -39,6 +39,12 @@ removeLeftChildOfRootBST =
         (InternalNode 7 "John" Leaf Leaf)
         Leaf
 
+removeRightChildOfRootBST :: BST Int String
+removeRightChildOfRootBST =
+    InternalNode 7 "John"
+        Leaf
+        (InternalNode 31 "Anne" Leaf Leaf)
+
 -- My test lists for each function:
 bstLookupTests :: Test
 bstLookupTests = TestList [
@@ -77,5 +83,9 @@ bstRemoveEntryTests = TestList [
     TestCase $ do
         let bstAfterRemove = bstRemoveEntry 7 removeLeftChildOfRootBST
         assertEqual "Check that key 7 is absent" Nothing (bstLookup 7 bstAfterRemove)
-        assertEqual "Check that key 31 is present" (Just "Anne") (bstLookup 31 bstAfterRemove)
+        assertEqual "Check that key 31 is present" (Just "Anne") (bstLookup 31 bstAfterRemove),
+    TestCase $ do
+        let bstAfterRemove = bstRemoveEntry 31 removeRightChildOfRootBST
+        assertEqual "Check that key 31 is absent" Nothing (bstLookup 31 bstAfterRemove)
+        assertEqual "Check that key 7 is present" (Just "John") (bstLookup 7 bstAfterRemove)
   ]

@@ -197,4 +197,13 @@ Cases: 9  Tried: 9  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 2:3
+BstTests.hs:89
+Check that key 31 is absent
+expected: Nothing
+ but got: Just "Anne"
+Cases: 10  Tried: 10  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 
