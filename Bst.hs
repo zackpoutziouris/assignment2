@@ -51,4 +51,5 @@ bstRemoveEntry keyToRemove (InternalNode currentKey currentItem leftTree rightTr
     | keyToRemove > currentKey = InternalNode currentKey currentItem leftTree (bstRemoveEntry keyToRemove rightTree)
     | otherwise = case (leftTree, rightTree) of
         (_, Leaf)    -> leftTree
+        (Leaf, _)    -> rightTree
         _            -> InternalNode currentKey currentItem leftTree rightTree  -- stub for removing node with 2 children
