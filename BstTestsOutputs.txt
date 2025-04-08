@@ -240,4 +240,13 @@ Cases: 13  Tried: 13  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 2:7
+BstTests.hs:158
+Check that key 31 is absent
+expected: Nothing
+ but got: Just "Anne"
+Cases: 14  Tried: 14  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 
