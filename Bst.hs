@@ -50,6 +50,14 @@ bstRemoveEntry keyToRemove (InternalNode currentKey currentItem leftTree rightTr
     | keyToRemove < currentKey = InternalNode currentKey currentItem (bstRemoveEntry keyToRemove leftTree) rightTree
     | keyToRemove > currentKey = InternalNode currentKey currentItem leftTree (bstRemoveEntry keyToRemove rightTree)
     | otherwise = case (leftTree, rightTree) of
-        (_, Leaf)    -> leftTree
+        (_, Leaf)    -> leftTree 
         (Leaf, _)    -> rightTree
-        _            -> InternalNode currentKey currentItem leftTree rightTree  -- stub for removing node with 2 children
+        _ -> 
+            let (minKeyInRightSubtree, minItemInRightSubtree) = findMin rightTree
+                rightSubtreeWithoutMin = bstRemoveEntry minKeyInRightSubtree rightTree
+            in InternalNode minKeyInRightSubtree minItemInRightSubtree leftTree rightSubtreeWithoutMin
+
+-- Extra function used by bstRemoveEntry function to find the node with the smallest key in a BST
+findMin :: BST a b -> (a, b)
+findMin (InternalNode key item Leaf _) = (key, item)
+findMin (InternalNode _ _ leftTree _) = findMin leftTree
