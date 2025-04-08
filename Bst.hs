@@ -49,6 +49,7 @@ bstRemoveEntry _ Leaf = Leaf
 bstRemoveEntry keyToRemove (InternalNode currentKey currentItem leftTree rightTree)
     | keyToRemove == currentKey && leftTree == Leaf && rightTree == Leaf = Leaf -- Return a Leaf if key matches and both children are Leaf
     | keyToRemove < currentKey = InternalNode currentKey currentItem (bstRemoveEntry keyToRemove leftTree) rightTree -- Recursively call the function on the left sub tree if the key to remove is less than the current key
+    | keyToRemove > currentKey = InternalNode currentKey currentItem leftTree (bstRemoveEntry keyToRemove rightTree) -- Recursively call the function on the right sub tree if the key to remove is greater than the current key
     | otherwise = InternalNode currentKey currentItem leftTree rightTree -- stub for now
 
 
