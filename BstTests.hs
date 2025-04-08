@@ -56,6 +56,24 @@ removeRootWithRightChildBST =
         Leaf
         (InternalNode 31 "Anne" Leaf Leaf)
 
+insertManyRemoveChildlessNodesBST :: BST Int String
+insertManyRemoveChildlessNodesBST =
+    InternalNode 22 "Mary"
+        (InternalNode 0 "Harold"
+            (InternalNode (-1) "Edward" Leaf Leaf) 
+            (InternalNode 9 "Edward" 
+                (InternalNode 4 "Steven" 
+                    (InternalNode 1 "William" Leaf Leaf)
+                    Leaf)
+                (InternalNode 19 "Henry" Leaf Leaf)))
+        (InternalNode 37 "Victoria"
+            (InternalNode 26 "Charles"
+                (InternalNode 24 "James"
+                    (InternalNode 23 "Elizabeth" Leaf Leaf)
+                    Leaf)
+                (InternalNode 31 "Anne" Leaf Leaf))
+            (InternalNode 42 "Elizabeth" Leaf Leaf))
+
 -- My test lists for each function:
 bstLookupTests :: Test
 bstLookupTests = TestList [
@@ -99,6 +117,28 @@ bstRemoveEntryTests = TestList [
         let bstAfterRemove = bstRemoveEntry 31 removeRightChildOfRootBST
         assertEqual "Check that key 31 is absent" Nothing (bstLookup 31 bstAfterRemove)
         assertEqual "Check that key 7 is present" (Just "John") (bstLookup 7 bstAfterRemove),
+    TestCase $ do 
+        let bstAfterRemove1 = bstRemoveEntry (-1) insertManyRemoveChildlessNodesBST
+        assertEqual "Check that key -1 is absent" Nothing (bstLookup (-1) bstAfterRemove1)
+        let bstAfterRemove2 = bstRemoveEntry (1) bstAfterRemove1
+        assertEqual "Check that key 1 is absent" Nothing (bstLookup (1) bstAfterRemove2)
+        let bstAfterRemove3 = bstRemoveEntry (19) bstAfterRemove2
+        assertEqual "Check that key 19 is absent" Nothing (bstLookup (19) bstAfterRemove3)
+        let bstAfterRemove4 = bstRemoveEntry (23) bstAfterRemove3
+        assertEqual "Check that key 23 is absent" Nothing (bstLookup (23) bstAfterRemove4)
+        let bstAfterRemove5 = bstRemoveEntry (31) bstAfterRemove4
+        assertEqual "Check that key 31 is absent" Nothing (bstLookup (31) bstAfterRemove5)
+        let bstAfterRemove6 = bstRemoveEntry (42) bstAfterRemove5
+        assertEqual "Check that key 42 is absent" Nothing (bstLookup (42) bstAfterRemove6)
+        let bstAfterRemove7 = bstRemoveEntry (4) bstAfterRemove6
+        assertEqual "Check that key 4 is absent" Nothing (bstLookup (4) bstAfterRemove7)
+        
+        assertEqual "Check that key 22 is present" (Just "Mary") (bstLookup 22 bstAfterRemove7)
+        assertEqual "Check that key 9 is present" (Just "Edward") (bstLookup 9 bstAfterRemove7)
+        assertEqual "Check that key 0 is present" (Just "Harold") (bstLookup 0 bstAfterRemove7)
+        assertEqual "Check that key 24 is present" (Just "James") (bstLookup 24 bstAfterRemove7)
+        assertEqual "Check that key 26 is present" (Just "Charles") (bstLookup 26 bstAfterRemove7)
+        assertEqual "Check that key 37 is present" (Just "Victoria") (bstLookup 37 bstAfterRemove7),
     TestCase $ do
         let bstAfterRemove = bstRemoveEntry 31 removeRootWithLeftChildBST
         assertEqual "Check that key 31 is absent" Nothing (bstLookup 31 bstAfterRemove)
