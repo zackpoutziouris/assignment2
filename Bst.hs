@@ -3,7 +3,9 @@ module Bst where
 data BST a b = Leaf -- End of the tree
              | InternalNode a b (BST a b) (BST a b) -- Any key (a) and any item (b). 2 pointers to the left and right BST sub trees
 
--- Eq and Show instances for comparing 2 BST objects and using show on a BST object for
+
+
+-- Eq and Show instances for comparing 2 BST objects and using show on a BST object for the
 -- remove entry test case to compile.
 instance (Eq a, Eq b) => Eq (BST a b) where
     Leaf == Leaf = True
@@ -16,7 +18,7 @@ instance (Show a, Show b) => Show (BST a b) where
     show (InternalNode key value left right) =
         "InternalNode " ++ show key ++ " " ++ show value ++ " (" ++ show left ++ ") (" ++ show right ++ ")"
 
--- Once we convert the current key and item to a string using the fucntions passed 
+-- Once we convert the current key and item to a string using the functions passed 
 -- to the bstDisplayEntries function, we can asign them to this DisplayEntry type as strings.
 -- This allows us to define a custom show instance for this DisplayEntry type that formats 
 -- the output string we expect for each node in the tree.
@@ -24,6 +26,8 @@ data DisplayEntry = DisplayEntry String String
 
 instance Show DisplayEntry where
     show (DisplayEntry keyStr itemStr) = "Key: " ++ keyStr ++ " Item: " ++ itemStr
+
+
          
 bstLookup :: (Ord a) => a -> (BST a b) -> Maybe b
 bstLookup soughtKey (Leaf) = Nothing
