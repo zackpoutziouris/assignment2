@@ -11,7 +11,8 @@ allTests :: Test
 allTests = TestList [
     bstLookupTests,
     bstDisplayEntriesTests,
-    bstRemoveEntryTests
+    bstRemoveEntryTests,
+    bstInsertEntryTests
   ]
 
 -- BST objects defined to be used in the test cases:
@@ -211,4 +212,11 @@ bstRemoveEntryTests = TestList [
         assertEqual "Check that key 23 is present" (Just "Elizabeth") (bstLookup 23 bstAfterRemove3)
         assertEqual "Check that key 42 is present" (Just "Elizabeth") (bstLookup 42 bstAfterRemove3)
         assertEqual "Check that key -1 is present" (Just "Edward") (bstLookup (-1) bstAfterRemove3)
+  ]
+
+bstInsertEntryTests :: Test
+bstInsertEntryTests = TestList [
+    TestCase $ do
+        let bstAfterInsert = bstInsertEntry 1 "Emily" emptyBST
+        assertEqual "Check that key 1 is present" (Just "Emily") (bstLookup 31 bstAfterInsert)
   ]

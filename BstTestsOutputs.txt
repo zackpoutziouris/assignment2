@@ -257,4 +257,13 @@ Cases: 17  Tried: 17  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 3:0
+BstTests.hs:221
+Check that key 1 is present
+expected: Just "Emily"
+ but got: Nothing
+Cases: 18  Tried: 18  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 

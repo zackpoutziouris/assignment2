@@ -61,3 +61,6 @@ bstRemoveEntry keyToRemove (InternalNode currentKey currentItem leftTree rightTr
 findMin :: BST a b -> (a, b)
 findMin (InternalNode key item Leaf _) = (key, item)
 findMin (InternalNode _ _ leftTree _) = findMin leftTree
+
+bstInsertEntry :: Int -> String -> BST Int String -> BST Int String
+bstInsertEntry _ _ tree = Leaf
