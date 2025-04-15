@@ -70,4 +70,5 @@ bstInsertEntry :: (Ord a) => a -> b -> BST a b -> BST a b
 bstInsertEntry key item Leaf = InternalNode key item Leaf Leaf
 bstInsertEntry key item (InternalNode currentKey currentItem left right)
     | key == currentKey = InternalNode key item left right
-    | otherwise = InternalNode currentKey currentItem left right  -- Stub
+    | key < currentKey  = InternalNode currentKey currentItem (bstInsertEntry key item left) right
+    | key > currentKey  = InternalNode currentKey currentItem left (bstInsertEntry key item right)
