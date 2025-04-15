@@ -218,5 +218,9 @@ bstInsertEntryTests :: Test
 bstInsertEntryTests = TestList [
     TestCase $ do
         let bstAfterInsert = bstInsertEntry 1 "Emily" emptyBST
-        assertEqual "Check that key 1 is present" (Just "Emily") (bstLookup 1 bstAfterInsert)
+        assertEqual "Check that key 1 is present" (Just "Emily") (bstLookup 1 bstAfterInsert),
+    TestCase $ do
+        let bstAfterInsert = bstInsertEntry 1 "Emily" emptyBST
+        let bstAfterInsert2 = bstInsertEntry 1 "John" bstAfterInsert
+        assertEqual "Check that key 1 is present with new overwritten item" (Just "John") (bstLookup 1 bstAfterInsert2)
   ]

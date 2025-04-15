@@ -274,4 +274,13 @@ Cases: 18  Tried: 18  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 3:1
+BstTests.hs:225
+Check that key 1 is present with new overwritten item
+expected: Just "John"
+ but got: Just "Emily"
+Cases: 19  Tried: 19  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 
