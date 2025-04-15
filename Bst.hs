@@ -66,7 +66,7 @@ findMin :: BST a b -> (a, b)
 findMin (InternalNode key item Leaf _) = (key, item)
 findMin (InternalNode _ _ leftTree _) = findMin leftTree
 
-bstInsertEntry :: Int -> String -> BST Int String -> BST Int String
+bstInsertEntry :: (Ord a) => a -> b -> BST a b -> BST a b
 bstInsertEntry key item Leaf = InternalNode key item Leaf Leaf
 bstInsertEntry key item (InternalNode currentKey currentItem left right)
     | key == currentKey = InternalNode key item left right
