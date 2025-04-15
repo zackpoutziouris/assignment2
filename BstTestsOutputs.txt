@@ -291,4 +291,13 @@ Cases: 19  Tried: 19  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 3:2
+BstTests.hs:245
+Check that key 0 is present
+expected: Just "Harold"
+ but got: Nothing
+Cases: 20  Tried: 20  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 

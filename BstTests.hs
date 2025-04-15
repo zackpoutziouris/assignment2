@@ -222,5 +222,36 @@ bstInsertEntryTests = TestList [
     TestCase $ do
         let bstAfterInsert = bstInsertEntry 1 "Emily" emptyBST
         let bstAfterInsert2 = bstInsertEntry 1 "John" bstAfterInsert
-        assertEqual "Check that key 1 is present with new overwritten item" (Just "John") (bstLookup 1 bstAfterInsert2)
+        assertEqual "Check that key 1 is present with new overwritten item" (Just "John") (bstLookup 1 bstAfterInsert2),
+    TestCase $ do
+        let bstAfterInsert = bstInsertEntry 22 "Jane" emptyBST
+        let bstAfterInsert2 = bstInsertEntry 22 "Mary" bstAfterInsert
+        let bstAfterInsert3 = bstInsertEntry 0 "Harold" bstAfterInsert2
+        let bstAfterInsert4 = bstInsertEntry 9 "Edward" bstAfterInsert3
+        let bstAfterInsert5 = bstInsertEntry 37 "Victoria" bstAfterInsert4
+        let bstAfterInsert6 = bstInsertEntry 4 "Matilda" bstAfterInsert5
+        let bstAfterInsert7 = bstInsertEntry 26 "Oliver" bstAfterInsert6
+        let bstAfterInsert8 = bstInsertEntry 42 "Elizabeth" bstAfterInsert7
+        let bstAfterInsert9 = bstInsertEntry 19 "Henry" bstAfterInsert8
+        let bstAfterInsert10 = bstInsertEntry 4 "Stephen" bstAfterInsert9
+        let bstAfterInsert11 = bstInsertEntry 24 "James" bstAfterInsert10
+        let bstAfterInsert12 = bstInsertEntry (-1) "Edward" bstAfterInsert11
+        let bstAfterInsert13 = bstInsertEntry 31 "Anne" bstAfterInsert12
+        let bstAfterInsert14 = bstInsertEntry 23 "Elizabeth" bstAfterInsert13
+        let bstAfterInsert15 = bstInsertEntry 1 "William" bstAfterInsert14
+        let bstAfterInsert16 = bstInsertEntry 26 "Charles" bstAfterInsert15
+
+        assertEqual "Check that key 22 is present with new overwritten item" (Just "Mary") (bstLookup 22 bstAfterInsert16)
+        assertEqual "Check that key 0 is present" (Just "Harold") (bstLookup 0 bstAfterInsert16)
+        assertEqual "Check that key 9 is present" (Just "Edward") (bstLookup 9 bstAfterInsert16)
+        assertEqual "Check that key 37 is present" (Just "Victoria") (bstLookup 37 bstAfterInsert16)
+        assertEqual "Check that key 42 is present" (Just "Elizabeth") (bstLookup 42 bstAfterInsert16)
+        assertEqual "Check that key 19 is present" (Just "Henry") (bstLookup 19 bstAfterInsert16)
+        assertEqual "Check that key 4 is present with new overwritten item" (Just "Stephen") (bstLookup 4 bstAfterInsert16)
+        assertEqual "Check that key 24 is present" (Just "James") (bstLookup 24 bstAfterInsert16)
+        assertEqual "Check that key -1 is present" (Just "Edward") (bstLookup (-1) bstAfterInsert16)
+        assertEqual "Check that key 31 is present" (Just "Anne") (bstLookup 31 bstAfterInsert16)
+        assertEqual "Check that key 23 is present" (Just "Elizabeth") (bstLookup 23 bstAfterInsert16)
+        assertEqual "Check that key 1 is present" (Just "William") (bstLookup 1 bstAfterInsert16)
+        assertEqual "Check that key 26 is present with new overwritten item" (Just "Charles") (bstLookup 26 bstAfterInsert16)
   ]
