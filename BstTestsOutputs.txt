@@ -308,4 +308,13 @@ Cases: 20  Tried: 20  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 4:0
+BstTests.hs:268
+Right rotation on empty BST should return empty BST
+expected: Leaf
+ but got: InternalNode 1 "stub" (InternalNode 0 "left" (Leaf) (Leaf)) (InternalNode 2 "right" (Leaf) (Leaf))
+Cases: 21  Tried: 21  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
 

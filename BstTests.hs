@@ -12,7 +12,8 @@ allTests = TestList [
     bstLookupTests,
     bstDisplayEntriesTests,
     bstRemoveEntryTests,
-    bstInsertEntryTests
+    bstInsertEntryTests,
+    bstRightRotationTests
   ]
 
 -- BST objects defined to be used in the test cases:
@@ -259,3 +260,10 @@ bstInsertEntryTests = TestList [
         assertEqual "Check that key 1 is present" (Just "William") (bstLookup 1 bstWithAllInserted)
         assertEqual "Check that key 26 is present with new overwritten item" (Just "Charles") (bstLookup 26 bstWithAllInserted)
   ]
+
+bstRightRotationTests :: Test
+bstRightRotationTests = TestList [
+    TestCase $ do
+        let rotatedBST = bstRightRotation emptyBST
+        assertEqual "Right rotation on empty BST should return empty BST" emptyBST rotatedBST
+    ]

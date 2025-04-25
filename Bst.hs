@@ -72,3 +72,6 @@ bstInsertEntry key item (InternalNode currentKey currentItem left right)
     | key == currentKey = InternalNode key item left right
     | key < currentKey  = InternalNode currentKey currentItem (bstInsertEntry key item left) right
     | key > currentKey  = InternalNode currentKey currentItem left (bstInsertEntry key item right)
+
+bstRightRotation :: BST Int String -> BST Int String
+bstRightRotation _ = InternalNode 1 "stub" (InternalNode 0 "left" Leaf Leaf) (InternalNode 2 "right" Leaf Leaf)
