@@ -75,4 +75,4 @@ bstInsertEntry key item (InternalNode currentKey currentItem left right)
 
 bstRightRotation :: BST Int String -> BST Int String
 bstRightRotation Leaf = Leaf
-bstRightRotation (InternalNode x y left right) = Leaf
+bstRightRotation (InternalNode x y left right) = (InternalNode x y left right)
