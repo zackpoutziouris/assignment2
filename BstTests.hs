@@ -13,7 +13,8 @@ allTests = TestList [
     bstDisplayEntriesTests,
     bstRemoveEntryTests,
     bstInsertEntryTests,
-    bstRightRotationTests
+    bstRightRotationTests,
+    bstLeftRotationTests
   ]
 
 -- BST objects defined to be used in the test cases:
@@ -293,4 +294,11 @@ bstRightRotationTests = TestList [
     TestCase $ do 
         let rotatedBST = bstRightRotation bstWithOneItemInsertedInLeftTree
         assertEqual "Right rotation on a top node with the correct format should return the correctly rotated BST" (bstWithCorrectRightRotationApplied) (rotatedBST)
+    ]
+
+bstLeftRotationTests :: Test
+bstLeftRotationTests = TestList [
+    TestCase $ do
+        let rotatedBST = bstLeftRotation emptyBST
+        assertEqual "Left rotation on empty BST should return empty BST" (emptyBST) (rotatedBST)
     ]
