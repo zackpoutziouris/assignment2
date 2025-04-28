@@ -23,6 +23,12 @@ emptyBST = Leaf
 singleInsertBST :: BST Int String
 singleInsertBST = InternalNode 1 "Mary" Leaf Leaf
 
+bstWithOneItemInsertedInRightTree :: BST Int String
+bstWithOneItemInsertedInRightTree = 
+    InternalNode 1 "Mary" 
+        Leaf 
+        (InternalNode 2 "Steve" Leaf Leaf)
+
 multipleInsertBST :: BST Int String
 multipleInsertBST =
     InternalNode 4 "Hal"
@@ -268,5 +274,8 @@ bstRightRotationTests = TestList [
         assertEqual "Right rotation on empty BST should return empty BST" (emptyBST) (rotatedBST),
     TestCase $ do 
         let rotatedBST = bstRightRotation singleInsertBST
-        assertEqual "Right rotation on a top node with 2 leaf nodes should just return the top node" (singleInsertBST) (rotatedBST)
+        assertEqual "Right rotation on a top node with 2 leaf nodes should just return the top node" (singleInsertBST) (rotatedBST),
+    TestCase $ do 
+        let rotatedBST = bstRightRotation bstWithOneItemInsertedInRightTree
+        assertEqual "Right rotation on a top node with 1 sub tree on the right with leaf on the left should just return the BST unchanged" (bstWithOneItemInsertedInRightTree) (rotatedBST)
     ]

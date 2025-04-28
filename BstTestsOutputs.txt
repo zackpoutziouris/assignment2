@@ -338,4 +338,12 @@ Cases: 22  Tried: 22  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
-
+### Failure in: 4:2
+BstTests.hs:280
+Right rotation on a top node with 1 sub tree on the right with leaf on the left should just return the BST unchanged
+expected: InternalNode 1 "Mary" (Leaf) (InternalNode 2 "Steve" (Leaf) (Leaf))
+ but got: Leaf
+ 
+-----------------------------------------------------------------------------------------------
+ 
+ 
