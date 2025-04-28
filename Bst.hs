@@ -81,4 +81,4 @@ bstRightRotation (InternalNode key item (InternalNode leftTreeKey leftTreeItem l
     InternalNode leftTreeKey leftTreeItem leftTreeLeft (InternalNode key item leftTreeRight rightTree)
 
 bstLeftRotation :: BST Int String -> BST Int String
-bstLeftRotation Leaf = InternalNode 1 "Stub" Leaf Leaf
+bstLeftRotation Leaf = Leaf
