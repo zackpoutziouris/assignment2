@@ -300,5 +300,8 @@ bstLeftRotationTests :: Test
 bstLeftRotationTests = TestList [
     TestCase $ do
         let rotatedBST = bstLeftRotation emptyBST
-        assertEqual "Left rotation on empty BST should return empty BST" (emptyBST) (rotatedBST)
+        assertEqual "Left rotation on empty BST should return empty BST" (emptyBST) (rotatedBST),
+    TestCase $ do 
+        let rotatedBST = bstLeftRotation singleInsertBST
+        assertEqual "Left rotation on a top node with 2 leaf nodes should just return the top node" (singleInsertBST) (rotatedBST)
     ]

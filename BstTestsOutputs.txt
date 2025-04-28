@@ -383,3 +383,12 @@ Cases: 25  Tried: 25  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 5:1
+BstTests.hs:306
+Left rotation on a top node with 2 leaf nodes should just return the top node
+expected: InternalNode 1 "Mary" (Leaf) (Leaf)
+ but got: Leaf
+Cases: 26  Tried: 26  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
