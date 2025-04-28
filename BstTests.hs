@@ -42,6 +42,12 @@ bstWithCorrectRightRotationApplied =
         Leaf 
         (InternalNode 1 "Mary" Leaf Leaf)
 
+bstWithCorrectLeftRotationApplied :: BST Int String
+bstWithCorrectLeftRotationApplied = 
+    InternalNode 2 "Steve"
+        (InternalNode 1 "Mary" Leaf Leaf)
+        Leaf
+
 multipleInsertBST :: BST Int String
 multipleInsertBST =
     InternalNode 4 "Hal"
@@ -306,5 +312,8 @@ bstLeftRotationTests = TestList [
         assertEqual "Left rotation on a top node with 2 leaf nodes should just return the top node" (singleInsertBST) (rotatedBST),
     TestCase $ do 
         let rotatedBST = bstLeftRotation bstWithOneItemInsertedInLeftTree
-        assertEqual "Left rotation on a top node with 1 sub tree on the left with leaf on the right should just return the BST unchanged" (bstWithOneItemInsertedInLeftTree) (rotatedBST)
+        assertEqual "Left rotation on a top node with 1 sub tree on the left with leaf on the right should just return the BST unchanged" (bstWithOneItemInsertedInLeftTree) (rotatedBST),
+    TestCase $ do 
+        let rotatedBST = bstLeftRotation bstWithOneItemInsertedInRightTree
+        assertEqual "Left rotation on a top node with the correct format should return the correctly rotated BST" (bstWithCorrectLeftRotationApplied) (rotatedBST)
     ]

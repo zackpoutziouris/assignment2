@@ -409,3 +409,12 @@ Cases: 27  Tried: 27  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 5:3
+BstTests.hs:318
+Left rotation on a top node with the correct format should return the correctly rotated BST
+expected: InternalNode 2 "Steve" (InternalNode 1 "Mary" (Leaf) (Leaf)) (Leaf)
+ but got: Leaf
+Cases: 28  Tried: 28  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
