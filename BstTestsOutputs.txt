@@ -350,4 +350,12 @@ expected: InternalNode 1 "Mary" (Leaf) (InternalNode 2 "Steve" (Leaf) (Leaf))
  
 -----------------------------------------------------------------------------------------------
  
- 
+### Failure in: 4:3
+BstTests.hs:289
+Right rotation on a top node with the correct format should return the correctly rotated BST
+expected: InternalNode 0 "Steve" (Leaf) (InternalNode 1 "Mary" (Leaf) (Leaf))
+ but got: Leaf
+
+-----------------------------------------------------------------------------------------------
+
+
