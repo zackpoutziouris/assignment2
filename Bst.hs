@@ -89,4 +89,5 @@ bstLeftRotation (InternalNode key item leftTree (InternalNode rightTreeKey right
 
 bstCountWhereFunctionIsTrue :: (b -> Bool) -> BST a b -> Int
 bstCountWhereFunctionIsTrue _ Leaf = 0
-bstCountWhereFunctionIsTrue _ (InternalNode key item Leaf Leaf) = 0
+bstCountWhereFunctionIsTrue predicate (InternalNode key item Leaf Leaf) = 
+     if predicate item then 1 else 0
