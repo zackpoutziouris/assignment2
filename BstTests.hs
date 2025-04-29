@@ -322,6 +322,6 @@ bstLeftRotationTests = TestList [
 bstHigherOrderFunctionTests :: Test
 bstHigherOrderFunctionTests = TestList [
     TestCase $ do
-        let count = bstHigherOrderPredicateFunction (elem 'a') (emptyBST)
+        let count = bstCountWhereFunctionIsTrue (elem 'a') (emptyBST)
         assertEqual "Predicate function on an empty BST should always return 0" (0) (count)
     ]
