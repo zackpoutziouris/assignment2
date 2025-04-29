@@ -439,3 +439,12 @@ Cases: 29  Tried: 29  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 6:1
+BstTests.hs:329
+Apply the predicate function on a BST with a single item inserted test
+expected: 1
+ but got: 0
+Cases: 30  Tried: 30  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+
