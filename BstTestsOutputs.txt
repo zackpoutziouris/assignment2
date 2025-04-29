@@ -452,3 +452,12 @@ Cases: 30  Tried: 30  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 6:2
+BstTests.hs:332
+Apply the predicate function on a BST with multiple items inserted test
+expected: 3
+ but got: 0
+Cases: 31  Tried: 31  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+

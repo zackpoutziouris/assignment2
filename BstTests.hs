@@ -326,5 +326,8 @@ bstHigherOrderFunctionTests = TestList [
         assertEqual "Predicate function on an empty BST should always return 0" (0) (count),
     TestCase $ do   
         let count = bstCountWhereFunctionIsTrue (elem 'a') (singleInsertBST)
-        assertEqual "Apply the predicate function on a BST with a single item inserted test" (1) (count)
+        assertEqual "Apply the predicate function on a BST with a single item inserted test" (1) (count),
+    TestCase $ do   
+        let count = bstCountWhereFunctionIsTrue (elem 'a') (multipleInsertBST)
+        assertEqual "Apply the predicate function on a BST with multiple items inserted test" (3) (count)
     ]
