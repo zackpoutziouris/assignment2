@@ -88,4 +88,4 @@ bstLeftRotation (InternalNode key item leftTree (InternalNode rightTreeKey right
     InternalNode rightTreeKey rightTreeItem (InternalNode key item leftTree rightTreeLeft) rightTreeRight
 
 bstHigherOrderPredicateFunction :: (String -> Bool) -> BST Int String -> Int
-bstHigherOrderPredicateFunction _ _ = 10
+bstHigherOrderPredicateFunction _ Leaf = 0
