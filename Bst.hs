@@ -91,4 +91,8 @@ bstCountWhereFunctionIsTrue :: (b -> Bool) -> BST a b -> Int
 bstCountWhereFunctionIsTrue _ Leaf = 0
 bstCountWhereFunctionIsTrue predicate (InternalNode key item Leaf Leaf) = 
      if predicate item then 1 else 0
-bstCountWhereFunctionIsTrue predicate (InternalNode key item leftTree rightTree) = 0
+bstCountWhereFunctionIsTrue predicate (InternalNode key item leftTree rightTree) =
+    let countCurrentNode = if predicate item then 1 else 0
+        countLeft = bstCountWhereFunctionIsTrue predicate leftTree
+        countRight = bstCountWhereFunctionIsTrue predicate rightTree
+    in countCurrentNode + countLeft + countRight
