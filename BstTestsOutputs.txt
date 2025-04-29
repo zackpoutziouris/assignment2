@@ -422,3 +422,12 @@ Cases: 28  Tried: 28  Errors: 0  Failures: 0
 
 -----------------------------------------------------------------------------------------------
 
+### Failure in: 6:0
+BstTests.hs:326
+Predicate function on an empty BST should always return 0
+expected: 0
+ but got: 10
+Cases: 29  Tried: 29  Errors: 0  Failures: 1
+
+-----------------------------------------------------------------------------------------------
+

@@ -14,7 +14,8 @@ allTests = TestList [
     bstRemoveEntryTests,
     bstInsertEntryTests,
     bstRightRotationTests,
-    bstLeftRotationTests
+    bstLeftRotationTests,
+    bstHigherOrderFunctionTests
   ]
 
 -- BST objects defined to be used in the test cases:
@@ -316,4 +317,11 @@ bstLeftRotationTests = TestList [
     TestCase $ do 
         let rotatedBST = bstLeftRotation bstWithOneItemInsertedInRightTree
         assertEqual "Left rotation on a top node with the correct format should return the correctly rotated BST" (bstWithCorrectLeftRotationApplied) (rotatedBST)
+    ]
+
+bstHigherOrderFunctionTests :: Test
+bstHigherOrderFunctionTests = TestList [
+    TestCase $ do
+        let count = bstHigherOrderPredicateFunction (elem 'a') (emptyBST)
+        assertEqual "Predicate function on an empty BST should always return 0" (0) (count)
     ]

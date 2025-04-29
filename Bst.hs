@@ -86,3 +86,6 @@ bstLeftRotation (InternalNode key item Leaf Leaf) = InternalNode key item Leaf L
 bstLeftRotation (InternalNode key item leftTree Leaf) = InternalNode key item leftTree Leaf
 bstLeftRotation (InternalNode key item leftTree (InternalNode rightTreeKey rightTreeItem rightTreeLeft rightTreeRight)) =
     InternalNode rightTreeKey rightTreeItem (InternalNode key item leftTree rightTreeLeft) rightTreeRight
+
+bstHigherOrderPredicateFunction :: (String -> Bool) -> BST Int String -> Int
+bstHigherOrderPredicateFunction _ _ = 10
