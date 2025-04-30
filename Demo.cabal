@@ -8,4 +8,4 @@ executable BST-tests
   main-is:           BstTests.hs
   build-depends:     base, HUnit, QuickCheck, tasty, tasty-quickcheck, tasty-hunit
   default-language:  Haskell2010
-
+  
