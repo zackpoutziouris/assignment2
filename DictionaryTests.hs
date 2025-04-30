@@ -5,8 +5,12 @@ import Dictionary
 
 main :: IO ()
 main = do
-    quickCheck (prop_emptyLookup :: Int -> Bool)
+    quickCheck prop_insertLookup
     return ()
 
-prop_emptyLookup :: (Ord a) => a -> Bool
-prop_emptyLookup key = dictionaryLookup key (emptyDictionary :: Dictionary a String) == Nothing
+-- Property to test that dictionaryLookup returns the correct value after a single insertion
+prop_insertLookup :: Int -> String -> Property
+prop_insertLookup key value = 
+    -- Insert the key-value pair into an empty dictionary
+    let dict = dictionaryInsert key value emptyDictionary
+    in dictionaryLookup key dict === Just value
