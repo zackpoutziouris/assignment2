@@ -1,4 +1,5 @@
 module BstTests where
+
 import Test.HUnit
 import Bst
 
