@@ -8,7 +8,7 @@ emptyDictionary :: Dictionary a b
 emptyDictionary = Dictionary Leaf
 
 dictionaryLookup :: Ord a => a -> Dictionary a b -> Maybe b
-dictionaryLookup _ _ = Nothing  -- Placeholder return value (Nothing)
+dictionaryLookup soughtKey (Dictionary bst) = bstLookup soughtKey bst
 
 dictionaryInsert :: (Ord a) => a -> b -> Dictionary a b -> Dictionary a b
-dictionaryInsert _ _ dict = dict  -- Placeholder, just returns the original dictionary
+dictionaryInsert key value (Dictionary bst) = Dictionary (bstInsertEntry key value bst)
