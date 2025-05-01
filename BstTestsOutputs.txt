@@ -522,3 +522,18 @@ BACK TO DictionaryTests.hs TEST RESULTS:
 
 -----------------------------------------------------------------------------------------------
 
++++ OK, passed 100 tests.
++++ OK, passed 100 tests.
+*** Failed! (after 1 test):
+Exception:
+  Prelude.undefined
+  CallStack (from HasCallStack):
+    undefined, called at .\Dictionary.hs:20:28 in main:Dictionary
+[]
+Exception thrown while showing test case:
+  Prelude.undefined
+  CallStack (from HasCallStack):
+    undefined, called at .\Dictionary.hs:20:28 in main:Dictionary
+
+-----------------------------------------------------------------------------------------------
+

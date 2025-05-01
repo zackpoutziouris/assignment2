@@ -1,4 +1,4 @@
-module Dictionary (Dictionary, emptyDictionary, dictionaryLookup, dictionaryInsert, dictionaryRemove) where
+module Dictionary (Dictionary, emptyDictionary, dictionaryLookup, dictionaryInsert, dictionaryRemove, dictionaryDisplayEntries) where
 
 import Bst
 
@@ -15,3 +15,6 @@ dictionaryInsert key value (Dictionary bst) = Dictionary (bstInsertEntry key val
 
 dictionaryRemove :: (Ord a, Eq a, Eq b) => a -> Dictionary a b -> Dictionary a b
 dictionaryRemove key (Dictionary bst) = Dictionary (bstRemoveEntry key bst)
+
+dictionaryDisplayEntries :: (Show a, Show b) => Dictionary a b -> String
+dictionaryDisplayEntries = undefined
