@@ -13,5 +13,5 @@ dictionaryLookup soughtKey (Dictionary bst) = bstLookup soughtKey bst
 dictionaryInsert :: (Ord a) => a -> b -> Dictionary a b -> Dictionary a b
 dictionaryInsert key value (Dictionary bst) = Dictionary (bstInsertEntry key value bst)
 
-dictionaryRemove :: (Ord a) => a -> Dictionary a b -> Dictionary a b
-dictionaryRemove = undefined
+dictionaryRemove :: (Ord a, Eq a, Eq b) => a -> Dictionary a b -> Dictionary a b
+dictionaryRemove key (Dictionary bst) = Dictionary (bstRemoveEntry key bst)
