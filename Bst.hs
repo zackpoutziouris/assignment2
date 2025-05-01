@@ -1,19 +1,19 @@
 module Bst where
 
-data BST a b = Leaf -- End of the tree
-             | InternalNode a b (BST a b) (BST a b) -- Any key (a) and any item (b). 2 pointers to the left and right BST sub trees
+data BST k i = Leaf -- End of the tree
+             | InternalNode k i (BST k i) (BST k i) -- Any key (k) and any item (i). 2 pointers to the left and right BST sub trees
 
 
 
 -- Eq and Show instances for comparing 2 BST objects and using show on a BST object for the
 -- remove entry test case to compile.
-instance (Eq a, Eq b) => Eq (BST a b) where
+instance (Eq k, Eq i) => Eq (BST k i) where
     Leaf == Leaf = True
     (InternalNode key1 item1 leftTree1 rightTree1) == (InternalNode key2 item2 leftTree2 rightTree2) =
         key1 == key2 && item1 == item2 && leftTree1 == leftTree2 && rightTree1 == rightTree2
     _ == _ = False
 
-instance (Show a, Show b) => Show (BST a b) where
+instance (Show k, Show i) => Show (BST k i) where
     show Leaf = "Leaf"
     show (InternalNode key value left right) =
         "InternalNode " ++ show key ++ " " ++ show value ++ " (" ++ show left ++ ") (" ++ show right ++ ")"
@@ -29,7 +29,7 @@ instance Show DisplayEntry where
 
 
          
-bstLookup :: (Ord a) => a -> (BST a b) -> Maybe b
+bstLookup :: (Ord k) => k -> (BST k i) -> Maybe i
 bstLookup soughtKey (Leaf) = Nothing
 bstLookup soughtKey (InternalNode currentKey currentItem leftTree rightTree) = 
     if soughtKey == currentKey 
@@ -38,7 +38,7 @@ bstLookup soughtKey (InternalNode currentKey currentItem leftTree rightTree) =
         then bstLookup soughtKey leftTree
     else bstLookup soughtKey rightTree
 
-bstDisplayEntriesInOrderTraversal :: (a -> String) -> (b -> String) -> BST a b -> String
+bstDisplayEntriesInOrderTraversal :: (k -> String) -> (i -> String) -> BST k i -> String
 bstDisplayEntriesInOrderTraversal _ _ Leaf = ""
 bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem (InternalNode currentKey currentItem leftTree rightTree) =
     let convertedKey = functionToConvertKey currentKey
@@ -48,7 +48,7 @@ bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem (In
         show entry ++ "\n" ++
         bstDisplayEntriesInOrderTraversal functionToConvertKey functionToConvertItem rightTree
 
-bstRemoveEntry :: (Ord a, Eq a, Eq b) => a -> BST a b -> BST a b
+bstRemoveEntry :: (Ord k, Eq k, Eq i) => k -> BST k i -> BST k i
 bstRemoveEntry _ Leaf = Leaf
 bstRemoveEntry keyToRemove (InternalNode currentKey currentItem leftTree rightTree)
     | keyToRemove < currentKey = InternalNode currentKey currentItem (bstRemoveEntry keyToRemove leftTree) rightTree
@@ -62,32 +62,32 @@ bstRemoveEntry keyToRemove (InternalNode currentKey currentItem leftTree rightTr
             in InternalNode minKeyInRightSubtree minItemInRightSubtree leftTree rightSubtreeWithoutMin
 
 -- Extra function used by bstRemoveEntry function to find the node with the smallest key in a BST
-findMin :: BST a b -> (a, b)
+findMin :: BST k i -> (k, i)
 findMin (InternalNode key item Leaf _) = (key, item)
 findMin (InternalNode _ _ leftTree _) = findMin leftTree
 
-bstInsertEntry :: (Ord a) => a -> b -> BST a b -> BST a b
+bstInsertEntry :: (Ord k) => k -> i -> BST k i -> BST k i
 bstInsertEntry key item Leaf = InternalNode key item Leaf Leaf
 bstInsertEntry key item (InternalNode currentKey currentItem left right)
     | key == currentKey = InternalNode key item left right
     | key < currentKey  = InternalNode currentKey currentItem (bstInsertEntry key item left) right
     | key > currentKey  = InternalNode currentKey currentItem left (bstInsertEntry key item right)
 
-bstRightRotation :: BST a b -> BST a b
+bstRightRotation :: BST k i -> BST k i
 bstRightRotation Leaf = Leaf
 bstRightRotation (InternalNode key item Leaf Leaf) = InternalNode key item Leaf Leaf
 bstRightRotation (InternalNode key item Leaf rightTree) = InternalNode key item Leaf rightTree
 bstRightRotation (InternalNode key item (InternalNode leftTreeKey leftTreeItem leftTreeLeft leftTreeRight) rightTree) =
     InternalNode leftTreeKey leftTreeItem leftTreeLeft (InternalNode key item leftTreeRight rightTree)
 
-bstLeftRotation :: BST a b -> BST a b
+bstLeftRotation :: BST k i -> BST k i
 bstLeftRotation Leaf = Leaf
 bstLeftRotation (InternalNode key item Leaf Leaf) = InternalNode key item Leaf Leaf
 bstLeftRotation (InternalNode key item leftTree Leaf) = InternalNode key item leftTree Leaf
 bstLeftRotation (InternalNode key item leftTree (InternalNode rightTreeKey rightTreeItem rightTreeLeft rightTreeRight)) =
     InternalNode rightTreeKey rightTreeItem (InternalNode key item leftTree rightTreeLeft) rightTreeRight
 
-bstCountWhereFunctionIsTrue :: (b -> Bool) -> BST a b -> Int
+bstCountWhereFunctionIsTrue :: (i -> Bool) -> BST k i -> Int
 bstCountWhereFunctionIsTrue _ Leaf = 0
 bstCountWhereFunctionIsTrue predicate (InternalNode key item Leaf Leaf) = 
      if predicate item then 1 else 0
