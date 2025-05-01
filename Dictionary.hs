@@ -1,4 +1,4 @@
-module Dictionary (Dictionary, emptyDictionary, dictionaryLookup, dictionaryInsert) where
+module Dictionary (Dictionary, emptyDictionary, dictionaryLookup, dictionaryInsert, dictionaryRemove) where
 
 import Bst
 
@@ -12,3 +12,6 @@ dictionaryLookup soughtKey (Dictionary bst) = bstLookup soughtKey bst
 
 dictionaryInsert :: (Ord a) => a -> b -> Dictionary a b -> Dictionary a b
 dictionaryInsert key value (Dictionary bst) = Dictionary (bstInsertEntry key value bst)
+
+dictionaryRemove :: (Ord a) => a -> Dictionary a b -> Dictionary a b
+dictionaryRemove = undefined

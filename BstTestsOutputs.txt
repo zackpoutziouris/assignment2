@@ -491,3 +491,17 @@ Nothing /= Just ""
 
 -----------------------------------------------------------------------------------------------
 
++++ OK, passed 100 tests.
+*** Failed! (after 3 tests and 2 shrinks):
+Exception:
+  Prelude.undefined
+  CallStack (from HasCallStack):
+    undefined, called at .\Dictionary.hs:17:20 in main:Dictionary
+[(0,"")]
+Exception thrown while showing test case:
+  Prelude.undefined
+  CallStack (from HasCallStack):
+    undefined, called at .\Dictionary.hs:17:20 in main:Dictionary
+	
+-----------------------------------------------------------------------------------------------
+
