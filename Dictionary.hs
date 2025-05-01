@@ -16,5 +16,5 @@ dictionaryInsert key value (Dictionary bst) = Dictionary (bstInsertEntry key val
 dictionaryRemove :: (Ord a, Eq a, Eq b) => a -> Dictionary a b -> Dictionary a b
 dictionaryRemove key (Dictionary bst) = Dictionary (bstRemoveEntry key bst)
 
-dictionaryDisplayEntries :: (Show a, Show b) => Dictionary a b -> String
-dictionaryDisplayEntries = undefined
+dictionaryDisplayEntries :: (Show a) => Dictionary a String -> String 
+dictionaryDisplayEntries (Dictionary bst) = bstDisplayEntriesInOrderTraversal show id bst
