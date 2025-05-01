@@ -5,8 +5,8 @@ import Dictionary
 import Data.List (nubBy, sortOn)
 import Data.List (foldl')
 
--- Removes earlier duplicates, keeps last occurrence
-removeDuplicatesKeepLast :: Eq a => [(a, b)] -> [(a, b)]
+-- Helper function: removes earlier duplicates, keeps last occurrence
+removeDuplicatesKeepLast :: Eq k => [(k, i)] -> [(k, i)]
 removeDuplicatesKeepLast = reverse . nubBy (\(k1, _) (k2, _) -> k1 == k2) . reverse
 
 main :: IO ()
@@ -16,32 +16,33 @@ main = do
     quickCheck prop_dictionaryDisplayEntries
     return ()
 
--- Property: All inserted key-value pairs can be looked up correctly
+-- Property: All inserted key (int) item (string) pairs can be looked up correctly
 prop_insertLookupMultipleEntries :: [(Int, String)] -> Property
-prop_insertLookupMultipleEntries kvs =
-    let dict = foldl' (\d (k, v) -> dictionaryInsert k v d) emptyDictionary kvs
-        finalKVs = removeDuplicatesKeepLast kvs
-    in conjoin [ dictionaryLookup k dict === Just v | (k, v) <- finalKVs ]
+prop_insertLookupMultipleEntries keyItems =
+    let dict = foldl' (\d (k, i) -> dictionaryInsert k i d) emptyDictionary keyItems
+        finalKeyItems = removeDuplicatesKeepLast keyItems
+    in conjoin [ dictionaryLookup k dict === Just i | (k, i) <- finalKeyItems ]
 
+-- Property: All inserted key (int) item (string) pairs can be removed correctly
 prop_insertThenRemove :: [(Int, String)] -> Property
-prop_insertThenRemove kvs =
-  case removeDuplicatesKeepLast kvs of
-    [] -> property True  -- trivially holds for empty list
+prop_insertThenRemove keyItems =
+  case removeDuplicatesKeepLast keyItems of
+    [] -> property True
     (keyToRemove, _) : rest ->
-      let dict = foldl' (\d (k, v) -> dictionaryInsert k v d) emptyDictionary ( (keyToRemove, undefined) : rest)
+      let dict = foldl' (\d (k, i) -> dictionaryInsert k i d) emptyDictionary ( (keyToRemove, undefined) : rest)
           dictAfterRemove = dictionaryRemove keyToRemove dict
       in conjoin $
            [dictionaryLookup keyToRemove dictAfterRemove === Nothing] ++
-           [dictionaryLookup k dictAfterRemove === Just v | (k, v) <- rest]
+           [dictionaryLookup k dictAfterRemove === Just i | (k, i) <- rest]
 
--- Property-based test for dictionaryDisplayEntries
+-- Property: All inserted key (int) item (string) pairs can be displayed correctly
 prop_dictionaryDisplayEntries :: [(Int, String)] -> Property
-prop_dictionaryDisplayEntries kvs =
+prop_dictionaryDisplayEntries keyItems =
     let 
-        finalKVs = removeDuplicatesKeepLast kvs
-        dict = foldl' (\d (k, v) -> dictionaryInsert k v d) emptyDictionary finalKVs
-        sortedKVs = sortOn fst finalKVs
-        expectedOutput = unlines [ "Key: " ++ show k ++ " Item: " ++ v | (k, v) <- sortedKVs ]
+        finalKeyItems = removeDuplicatesKeepLast keyItems
+        dict = foldl' (\d (k, i) -> dictionaryInsert k i d) emptyDictionary finalKeyItems
+        sortedKeyItems = sortOn fst finalKeyItems
+        expectedOutput = unlines [ "Key: " ++ show k ++ " Item: " ++ i | (k, i) <- sortedKeyItems ]
     in dictionaryDisplayEntries dict === expectedOutput
 
 
