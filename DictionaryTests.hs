@@ -2,8 +2,7 @@ module DictionaryTests where
 
 import Test.QuickCheck
 import Dictionary
-import Data.List (nubBy, sortOn)
-import Data.List (foldl')
+import Data.List 
 
 -- Helper function: removes earlier duplicates, keeps last occurrence
 removeDuplicatesKeepLast :: Eq k => [(k, i)] -> [(k, i)]
